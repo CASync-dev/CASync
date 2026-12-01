@@ -51,7 +51,7 @@
       <!-- Additional CSS goes here-->
     {% endblock %}
   </head>
-  <body class="min-h-screen flex flex-col">
+  <body class="min-h-screen flex flex-col bg-nearwhite">
     <header class="bg-white sticky drop-shadow-2xl shadow">
       <nav
         class="mx-auto max-w-7xl px-4 md:px-10 lg:px-16 flex items-center justify-between py-6"
@@ -67,18 +67,6 @@
               class="h-10 md:h-12 w-auto py-0.5"
             />
           </a>
-        </div>
-        <div class="xl:hidden sm:hidden">
-          <button
-            id="mobile-menu-button-open"
-            type="button"
-            class=""
-            onclick="mobileMenu()"
-          >
-            <span class="text-midgray size-1">
-              <i class="fa-solid fa-bars" style="color: white"></i>
-            </span>
-          </button>
         </div>
         <div class="flex max-sm:hidden">
           <a
@@ -106,20 +94,32 @@
         <a
             id="login"
             href="{{ url_for('loggedout.login') }}"
-            class="btn-primary ml-4"
+            class="btn-primary ml-4 max-sm:hidden"
           >
             Login
           </a>
+          <div class="xl:hidden sm:hidden">
+          <button
+            id="mobile-menu-button-open"
+            type="button"
+            class="hover:cursor-pointer"
+            onclick="mobileMenu()"
+          >
+            <span class="text-primary text-2xl">
+              <i class="fa-solid fa-bars" style="color: #4741f7"></i>
+            </span>
+          </button>
+        </div>
       </nav>
     </header>
     <dialog
       id="mobile-menu"
       popover="auto"
-      class="fixed inset-y-0 z-50 left-0 backdrop:bg-transparent bg-primary lg:hidden transform transition -translate-x-full duration-300 ease-in-out md:translate-x-0 md:static"
+      class="hidden"
     >
       <div
         tabindex="0"
-        class="fixed inset-0 focus:outline-none flex-col bg-primary"
+        class="fixed inset-0 focus:outline-none flex-col bg-nearwhite"
       >
         <div
           class="mx-auto max-w-7xl px-4 md:px-10 lg:px-16 flex items-center justify-between py-6"
@@ -140,14 +140,14 @@
             onclick="closeMobileMenu()"
           >
             <span class="size-1">
-              <i class="fas fa-xmark text-xl" style="color: white"></i>
+              <i class="fas fa-xmark text-2xl" style="color: #4741f7"></i>
             </span>
           </button>
         </div>
         <div
           class="mt-6 flow-root mx-auto max-w-7xl px-4 md:px-10 lg:px-16 items-center justify-between py-6"
         >
-          <div class="-my-6 divide-y divide-nearwhite py-4">
+          <div class="-my-6 divide-y divide-primary-light py-4">
             <div class="">
               <a
                 href="{{ url_for('loggedout.login') }}"
@@ -222,7 +222,7 @@
 
     <!-- Footer; To be used in all (logged-out) webpages -->
     {% block footer %}
-      <div id="foot" class="bg-white justify-between flex flex-row gap-5">
+      <div id="foot" class=" justify-between flex flex-row gap-5">
         <div class="flex flex-row py-24 ml-36 justify-center items-center text-left">
           <div class="flex lg:flex-1">
               <img

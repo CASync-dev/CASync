@@ -4,13 +4,13 @@
 // Loads the mobile sidebar
 function mobileMenu() {
   const popout = document.getElementById("mobile-menu");
-  popout.classList.remove("-translate-x-full");
-  popout.style.display = "block";
+  popout.classList.remove("hidden");
+  popout.classList.add("block");
 }
 
 // Unloads mobile sidebar
 function closeMobileMenu() {
   const popout = document.getElementById("mobile-menu");
-  popout.classList.add("-translate-x-full");
-  popout.style.display = "none";
+  popout.classList.remove("block");
+  popout.classList.add("hidden");
 }
