@@ -35,12 +35,12 @@ html {
   }
 
   .input-box {
-    @apply border bg-nearwhite field-sizing-fixed px-2 py-1 rounded-md
-              ease-linear transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-light/50 shadow-lg shadow-primary-dark;
+    @apply border bg-nearwhite  border-gray-300 field-sizing-fixed px-2 py-1 rounded-md
+              ease-linear transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-light/50 shadow-lg shadow-primary-dark/50;
   }
 
   .card-form {
-    @apply bg-primary/90 p-4 px-6 m-4 border-2 rounded-2xl border-gray-300 drop-shadow-md shadow;
+    @apply bg-nearwhite p-4 px-6 m-4  rounded-2xl  drop-shadow-2xl shadow;
   }
 
   .section-layout {
