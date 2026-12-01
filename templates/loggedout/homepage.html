@@ -70,7 +70,7 @@
         </div>
       </div>
       <!-- Features -->
-      <div class="container-layout">
+      <div id="features-section" class="container-layout">
         <div class="flex flex-col text-left ">
           <div class="flex flex-col gap-3 md:w-1/2">
             <h1 class="text-3xl font-bold mb-3 lg:whitespace-nowrap">
@@ -215,7 +215,7 @@
                 <p class="text-sm font-bold text-center">
                   By signing up, you’re agreeing 
                   <br>
-                  to CASync’s <a class="text-blue-400 underline"href="">Privacy Policy.</a>
+                  to CASync’s <a class="text-blue-400 underline"href="{{ url_for('loggedout.privacypolicy')}}">Privacy Policy.</a>
                 </p>
               </div>
             </div>
