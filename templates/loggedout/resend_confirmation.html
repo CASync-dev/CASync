@@ -2,23 +2,26 @@
 {% block content %}
   <body>
     <div
-      class="antialiased h-full flex items-center justify-center bg-white w-full"
+      class="antialiased h-full flex items-center justify-center bg-linear-to-b from-primary-light to-primary/90 w-full py-14 pb-36 lg:pb-72"
     >
       <form
         id="resend-confirmation"
         method="POST"
         action="{{ url_for('loggedout.resend_confirmation') }}"
-        class="card-form"
+        class="card-form py-10"
       >
         {{ form.hidden_tag() }}
         <legend
-          class="-m-1 text-2xl text-nearwhite mx-auto font-medium text-center"
+          class="-m-1 text-2xl text-primary-dark mx-auto font-medium text-center"
         >
-          RESEND CONFIRMATION
+          Resend Confirmation
         </legend>
         <br />
         <div>
-          <label for="email" class="text-left text-nearwhite font-medium"
+          <p class="block text-center text-gray-500 mb-5">
+            Didn't receive a confirmation email? <br> Enter your email address and we'll try again.
+          </p>
+          <label for="email" class="text-left text-primary-dark font-medium"
             >Email:</label
           >
           <br />
@@ -35,7 +38,6 @@
               class="input-box"
             />
           </div>
-          <br />
           <br />
           {% with messages = get_flashed_messages(with_categories=true) %}{%
             for
@@ -62,7 +64,7 @@
             <button
               id="resend-confirm"
               type="submit"
-              class="button cursor-pointer btn-white px-12"
+              class="button cursor-pointer btn-primary px-12"
             >
               Resend Confirmation Email
             </button>

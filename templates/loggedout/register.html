@@ -2,23 +2,23 @@
 {% block content %}
   <body>
     <div
-      class="antialiased mx-auto bg-white flex max-w-2.5 items-center justify-center"
+      class="antialiased flex items-center justify-center bg-linear-to-b from-primary-light to-primary/90 w-full h-full py-14 pb-36 lg:pb-72"
     >
       <form
         id="register"
         method="POST"
         action="{{ url_for('loggedout.register') }}"
-        class="card-form"
+        class="card-form py-10"
       >
         {{ form.hidden_tag() }}
         <legend
-          class="-m-1 text-2xl text-nearwhite mx-auto font-medium text-center"
+          class="-m-1 text-2xl text-primary-dark mx-auto font-medium text-center"
         >
-          REGISTER
+          Register Today.
         </legend>
         <br />
         <div>
-          <label for="email" class="text-left text-nearwhite font-medium">
+          <label for="email" class="text-left text-primary-dark font-medium">
             Email:
           </label>
           <br />
@@ -36,7 +36,7 @@
           />
           <br />
           <br />
-          <label for="username" class="text-left text-nearwhite font-medium">
+          <label for="username" class="text-left text-primary-dark font-medium">
             Username:
           </label>
           <br />
@@ -52,7 +52,7 @@
           />
           <br />
           <br />
-          <label for="password" class="text-left text-nearwhite font-medium">
+          <label for="password" class="text-left text-primary-dark font-medium">
             Password:
           </label>
           <br />
@@ -69,7 +69,7 @@
           <br />
           <label
             for="repeat_password"
-            class="text-left text-nearwhite font-medium"
+            class="text-left text-primary-dark font-medium"
           >
             Confirm Password:
           </label>
@@ -86,7 +86,7 @@
           <br />
           <br />
           <input type="checkbox" id="rme" name="rme" />
-          <label for="rme" class="text-nearwhite"> Remember me </label>
+          <label for="rme" class="text-primary-dark"> Remember me </label>
           <br />
           {% with messages = get_flashed_messages(with_categories=true) %}{%
             for
@@ -107,12 +107,12 @@
             <button
               id="log"
               type="submit"
-              class="button cursor-pointer btn-white px-12"
+              class="button cursor-pointer btn-primary px-12"
             >
               Register
             </button>
           </div>
-          <h5 class="text-xs pt-5 text-nearwhite text-center">
+          <h5 class="text-xs pt-5 text-primary-dark text-center">
             Already registered? Login
             <a href="{{ url_for('loggedout.login') }}" class="underline">
               here
