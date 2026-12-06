@@ -70,21 +70,21 @@
         </div>
         <div class="flex max-sm:hidden">
           <a
-            id="register"
+            id="aboutUs"
             href="{{ url_for('loggedout.index')}}#about-us-section"
             class="text-1xl font-semibold text-black max-sm:hidden px-2"
           >
             About Us
           </a>
           <a
-            id="register"
+            id="features-link"
             href="{{ url_for('loggedout.index')}}#features-section"
             class="text-1xl font-semibold text-black max-sm:hidden px-2"
           >
             Features
           </a>
           <a
-            id="register"
+            id="faq"
             href="{{ url_for('loggedout.faq') }}"
             class="text-1xl font-semibold text-black max-sm:hidden px-2"
           >
@@ -274,7 +274,7 @@
                 Questions
               </p>
             </a>
-            <a class="text-gray-500" href="{{ url_for('loggedout.contactus')}}">
+            <a id="contactus" class="text-gray-500" href="{{ url_for('loggedout.contactus')}}">
               <p>
                 Contact Us
               </p>
