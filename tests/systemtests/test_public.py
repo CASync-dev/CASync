@@ -15,7 +15,9 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
     def test_faq(self):
         self.driver.get(localHost)  # Gets homepage url
-        self.driver.find_element(By.ID, 'faq').click()  # Clicks FAQ link
+        element = self.driver.find_element(By.ID, 'faq')
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.click()
         # check url is correct
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/faq")
@@ -25,7 +27,9 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
     def test_contact_us(self):
         self.driver.get(localHost)  # Gets homepage url
-        self.driver.find_element(By.ID, 'contactus').click()  # Clicks Contact Us link
+        element = self.driver.find_element(By.ID, 'contactus')  # Clicks Contact Us link
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.click()
         # check url is correct
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/contactus")
@@ -35,7 +39,9 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
     def test_register(self):
         self.driver.get(localHost)  # Gets homepage url
-        self.driver.find_element(By.ID, 'register').click()  # Clicks the register link
+        element = self.driver.find_element(By.ID, 'register')  # Clicks the register link
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.click()
         # check url is correct
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/register")
