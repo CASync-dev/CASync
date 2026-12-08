@@ -1257,7 +1257,9 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.driver.execute_async_script(
             "const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));"
         )
-        self.driver.find_element(By.ID, 'delaccbutton').click()
+        element = self.driver.find_element(By.ID, 'delaccbutton')  # Clicks Contact Us link
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.click()
         WebDriverWait(self.driver, timeout=10).until(
             EC.visibility_of_element_located((By.ID, 'deleteacc-modal'))
         )
