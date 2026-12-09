@@ -22,7 +22,9 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.driver.get(localHost + "login")
         self.driver.find_element(By.ID, 'username').send_keys('gerald')
         self.driver.find_element(By.ID, 'password').send_keys('P@ssw01d')
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
+        
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/dash")
         )

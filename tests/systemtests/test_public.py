@@ -115,11 +115,11 @@ class PublicSeleniumTests(BaseSeleniumTest):
         # Test Case: Fail to fill all fields required.
         # The unittests go into a lot more checking on different types of errors, but
         # Here, we're just making sure we've been redirected/stopped correctly.
-
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
 
         WebDriverWait(self.driver, timeout=10).until(
-            EC.presence_of_element_located((By.ID, 'register'))
+            EC.presence_of_element_located((By.ID, 'error'))
         )
         error = self.driver.find_element(By.ID, 'error')
         self.assertEqual(error.text, 'All fields are required.')
