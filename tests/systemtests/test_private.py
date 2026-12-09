@@ -1062,12 +1062,16 @@ class PrivateSeleniumTests(BaseSeleniumTest):
             EC.url_contains("/settings")
         )
         WebDriverWait(self.driver, timeout=10).until(
-            EC.presence_of_element_located((By.ID, 'sync-button'))
+            EC.presence_of_element_located((By.ID, 'msgs'))
         )
+        
         msg = self.driver.find_element(By.ID, 'msgs')
         # Doing an assert in, in case of spaces
         self.assertIn('Imported 5 events, updated 0.', msg.text) # ical id = 1
 
+        WebDriverWait(self.driver, timeout=10).until(
+            EC.presence_of_element_located((By.ID, 'sync-button'))
+        )
         now = datetime.now().strftime("%d/%m/%y")
         lastsync = self.driver.find_element(By.ID, 'last-synced')
         self.assertEqual(now, lastsync.text)
