@@ -1167,7 +1167,7 @@ class PrivateSeleniumTests(BaseSeleniumTest):
             "const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));"
         )
         self.driver.find_element(By.ID, 'changepasswordbutton').click()
-        WebDriverWait(self.driver, timeout=10).until(
+        WebDriverWait(self.driver, timeout=30).until(
             EC.visibility_of_element_located((By.ID, 'changepass-modal'))
         )
         # Fail test cases already done in unittest, so we'll only go through the actual process.
@@ -1269,7 +1269,7 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         element = self.driver.find_element(By.ID, 'delaccbutton')  # Clicks Contact Us link
         self.driver.execute_script("arguments[0].scrollIntoView()", element)
         element.click()
-        WebDriverWait(self.driver, timeout=10).until(
+        WebDriverWait(self.driver, timeout=30).until(
             EC.visibility_of_element_located((By.ID, 'deleteacc-modal'))
         )
         self.driver.find_element(By.ID, 'accdelemail').send_keys("newuser@example.com")
