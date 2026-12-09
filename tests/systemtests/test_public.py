@@ -143,6 +143,9 @@ class PublicSeleniumTests(BaseSeleniumTest):
             EC.presence_of_element_located((By.ID, 'login'))
         )
 
+        WebDriverWait(self.driver, timeout=10).until(
+            EC.presence_of_element_located((By.ID, 'msg'))
+        )
         error = self.driver.find_element(By.ID, 'msg')
         self.assertEqual(error.text, 'Invalid username or password')
 
