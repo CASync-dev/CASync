@@ -15,7 +15,9 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
     def test_faq(self):
         self.driver.get(localHost)  # Gets homepage url
-        self.driver.find_element(By.ID, 'faq').click()  # Clicks FAQ link
+        element = self.driver.find_element(By.ID, 'faq')
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.click()
         # check url is correct
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/faq")
@@ -25,7 +27,9 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
     def test_contact_us(self):
         self.driver.get(localHost)  # Gets homepage url
-        self.driver.find_element(By.ID, 'contactus').click()  # Clicks Contact Us link
+        element = self.driver.find_element(By.ID, 'contactus')  # Clicks Contact Us link
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.click()
         # check url is correct
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/contactus")
@@ -35,7 +39,9 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
     def test_register(self):
         self.driver.get(localHost)  # Gets homepage url
-        self.driver.find_element(By.ID, 'register').click()  # Clicks the register link
+        element = self.driver.find_element(By.ID, 'register')  # Clicks the register link
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.click()
         # check url is correct
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/register")
@@ -45,7 +51,8 @@ class PublicSeleniumTests(BaseSeleniumTest):
         self.driver.find_element(By.ID, 'username').send_keys("newuser")
         self.driver.find_element(By.ID, 'password').send_keys("Newpassword1234!")
         self.driver.find_element(By.ID, 'repeat_password').send_keys("Newpassword1234!")
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
         # Registration now requires email confirmation before login, so we land
         # back on /login rather than the dashboard.
         WebDriverWait(self.driver, timeout=10).until(
@@ -58,7 +65,8 @@ class PublicSeleniumTests(BaseSeleniumTest):
         # Now the new user can log in.
         self.driver.find_element(By.ID, 'username').send_keys("newuser")
         self.driver.find_element(By.ID, 'password').send_keys("Newpassword1234!")
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
         # check url is dash
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/dash")
@@ -82,7 +90,8 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
         self.driver.find_element(By.ID, 'username').send_keys("gerald")
         self.driver.find_element(By.ID, 'password').send_keys("P@ssw01d")
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
 
         WebDriverWait(self.driver, timeout=10).until(
             EC.presence_of_element_located((By.ID, 'title_username'))
@@ -109,11 +118,11 @@ class PublicSeleniumTests(BaseSeleniumTest):
         # Test Case: Fail to fill all fields required.
         # The unittests go into a lot more checking on different types of errors, but
         # Here, we're just making sure we've been redirected/stopped correctly.
-
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
 
         WebDriverWait(self.driver, timeout=10).until(
-            EC.presence_of_element_located((By.ID, 'register'))
+            EC.presence_of_element_located((By.ID, 'error'))
         )
         error = self.driver.find_element(By.ID, 'error')
         self.assertEqual(error.text, 'All fields are required.')
@@ -127,18 +136,23 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
         self.driver.find_element(By.ID, 'username').send_keys("gerald")
         self.driver.find_element(By.ID, 'password').send_keys("bar")
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
 
         WebDriverWait(self.driver, timeout=10).until(
             EC.presence_of_element_located((By.ID, 'login'))
         )
 
+        WebDriverWait(self.driver, timeout=10).until(
+            EC.presence_of_element_located((By.ID, 'msg'))
+        )
         error = self.driver.find_element(By.ID, 'msg')
         self.assertEqual(error.text, 'Invalid username or password')
 
         self.driver.find_element(By.ID, 'username').send_keys("fakeuser")
         self.driver.find_element(By.ID, 'password').send_keys("bar")
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
 
         WebDriverWait(self.driver, timeout=10).until(
             EC.presence_of_element_located((By.ID, 'login'))

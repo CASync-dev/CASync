@@ -1,22 +1,22 @@
 {% extends "loggedout/log-out-layout.html" %}
 {% block content %}
   <body>
-    <div class="antialiased h-full flex items-center justify-center bg-white w-full">
+    <div class="antialiased h-full flex items-center justify-center bg-linear-to-b from-primary-light to-primary/90 w-full py-14 pb-36 lg:pb-72">
       <form
         id="login"
         method="POST"
         action="{{ url_for('loggedout.login') }}"
-        class="card-form"
+        class="card-form py-10"
       >
         {{ form.hidden_tag() }}
         <legend
-          class="-m-1 text-2xl text-nearwhite mx-auto font-medium text-center"
+          class="-m-1 text-2xl text-primary-dark mx-auto font-medium text-center"
         >
-          LOGIN
+          Welcome Back.
         </legend>
         <br />
         <div>
-          <label for="username" class="text-left text-nearwhite font-medium"
+          <label for="username" class="text-left text-primary-dark font-medium"
             >Username:</label
           >
           <br />
@@ -35,7 +35,7 @@
           </div>
           <br />
           <br />
-          <label for="password" class="text-left text-nearwhite font-medium"
+          <label for="password" class="text-left text-primary-dark font-medium"
             >Password:</label
           >
           <br />
@@ -52,7 +52,7 @@
           <br />
           <br />
           <input type="checkbox" id="rme" name="rme" />
-          <label for="rme" class="text-nearwhite"> Remember me </label>
+          <label for="rme" class="text-primary-dark"> Remember me </label>
           <br />
           {% with messages = get_flashed_messages(with_categories=true) %}{%
             for
@@ -73,18 +73,18 @@
             <button
               id="log"
               type="submit"
-              class="button cursor-pointer btn-white px-12"
+              class="button cursor-pointer btn-primary px-36"
             >
               Login
             </button>
           </div>
-          <h5 class="text-nearwhite text-xs pt-5 text-center">
+          <h5 class="text-primary-dark text-xs pt-5 text-center">
             Not a member yet?
-            <a href="{{ url_for('loggedout.register') }}" class="underline">
+            <a id = "register" href="{{ url_for('loggedout.register') }}" class="underline">
               Register here.
             </a>
           </h5>
-          <h5 class="text-nearwhite text-xs pt-2 text-center">
+          <h5 class="text-primary-dark text-xs pt-2 text-center">
             <a href="{{ url_for('loggedout.forgot_password') }}" class="underline">
               Forgot password?
             </a>

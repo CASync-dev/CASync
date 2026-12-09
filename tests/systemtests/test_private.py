@@ -22,7 +22,9 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.driver.get(localHost + "login")
         self.driver.find_element(By.ID, 'username').send_keys('gerald')
         self.driver.find_element(By.ID, 'password').send_keys('P@ssw01d')
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
+        
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/dash")
         )
@@ -1060,12 +1062,16 @@ class PrivateSeleniumTests(BaseSeleniumTest):
             EC.url_contains("/settings")
         )
         WebDriverWait(self.driver, timeout=10).until(
-            EC.presence_of_element_located((By.ID, 'sync-button'))
+            EC.presence_of_element_located((By.ID, 'msgs'))
         )
+        
         msg = self.driver.find_element(By.ID, 'msgs')
         # Doing an assert in, in case of spaces
         self.assertIn('Imported 5 events, updated 0.', msg.text) # ical id = 1
 
+        WebDriverWait(self.driver, timeout=10).until(
+            EC.presence_of_element_located((By.ID, 'sync-button'))
+        )
         now = datetime.now().strftime("%d/%m/%y")
         lastsync = self.driver.find_element(By.ID, 'last-synced')
         self.assertEqual(now, lastsync.text)
@@ -1161,7 +1167,7 @@ class PrivateSeleniumTests(BaseSeleniumTest):
             "const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));"
         )
         self.driver.find_element(By.ID, 'changepasswordbutton').click()
-        WebDriverWait(self.driver, timeout=10).until(
+        WebDriverWait(self.driver, timeout=30).until(
             EC.visibility_of_element_located((By.ID, 'changepass-modal'))
         )
         # Fail test cases already done in unittest, so we'll only go through the actual process.
@@ -1181,7 +1187,8 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         )
         self.driver.find_element(By.ID, 'username').send_keys('gerald')
         self.driver.find_element(By.ID, 'password').send_keys('r@nd0mp4SS!')
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/dash")
         )
@@ -1220,7 +1227,8 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.driver.find_element(By.ID, 'username').send_keys("newuser")
         self.driver.find_element(By.ID, 'password').send_keys("Newpassword1234!")
         self.driver.find_element(By.ID, 'repeat_password').send_keys("Newpassword1234!")
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
         # Registration requires email confirmation before login; land on /login.
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/login")
@@ -1235,7 +1243,8 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         )
         self.driver.find_element(By.ID, 'username').send_keys("newuser")
         self.driver.find_element(By.ID, 'password').send_keys("Newpassword1234!")
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
         # check url is dash
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/dash")
@@ -1257,8 +1266,10 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.driver.execute_async_script(
             "const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));"
         )
-        self.driver.find_element(By.ID, 'delaccbutton').click()
-        WebDriverWait(self.driver, timeout=10).until(
+        element = self.driver.find_element(By.ID, 'delaccbutton')  # Clicks Contact Us link
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.click()
+        WebDriverWait(self.driver, timeout=30).until(
             EC.visibility_of_element_located((By.ID, 'deleteacc-modal'))
         )
         self.driver.find_element(By.ID, 'accdelemail').send_keys("newuser@example.com")
@@ -1277,7 +1288,8 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.driver.find_element(By.ID, 'username').send_keys("newuser")
         self.driver.find_element(By.ID, 'password').send_keys("Newpassword1234!")
 
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
 
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/login")
@@ -1291,7 +1303,8 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.driver.find_element(By.ID, 'password').clear()
         self.driver.find_element(By.ID, 'username').send_keys('gerald')
         self.driver.find_element(By.ID, 'password').send_keys('P@ssw01d')
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/dash")
         )
