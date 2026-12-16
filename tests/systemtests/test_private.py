@@ -20,6 +20,9 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         super().setUp()
         # login as gerald to access authenticated pages for testing
         self.driver.get(localHost + "login")
+        WebDriverWait(self.driver, timeout=10).until(
+            EC.url_contains("/login")
+        )
         self.driver.find_element(By.ID, 'username').send_keys('gerald')
         self.driver.find_element(By.ID, 'password').send_keys('P@ssw01d')
         element = self.driver.find_element(By.ID, 'log')
@@ -967,7 +970,9 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.assertEqual(msg.text, 'New Username field is required.')
 
         # Actual changing of username:
-        self.driver.find_element(By.ID, 'newuser').send_keys('gareld')
+        element = self.driver.find_element(By.ID, 'newuser')
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.send_keys('gareld')
         self.driver.find_element(By.ID, 'newusersubmitbutton').click()
 
         msg = self.driver.find_element(By.ID, 'usererror')
