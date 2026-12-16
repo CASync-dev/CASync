@@ -51,8 +51,7 @@ class PublicSeleniumTests(BaseSeleniumTest):
         self.driver.find_element(By.ID, 'username').send_keys("newuser")
         self.driver.find_element(By.ID, 'password').send_keys("Newpassword1234!")
         self.driver.find_element(By.ID, 'repeat_password').send_keys("Newpassword1234!")
-        element = self.driver.find_element(By.ID, 'log')
-        self.driver.execute_script("arguments[0].click()", element)
+        self.driver.find_element(By.ID, 'log').click()
         # Registration now requires email confirmation before login, so we land
         # back on /login rather than the dashboard.
         WebDriverWait(self.driver, timeout=10).until(
@@ -65,8 +64,7 @@ class PublicSeleniumTests(BaseSeleniumTest):
         # Now the new user can log in.
         self.driver.find_element(By.ID, 'username').send_keys("newuser")
         self.driver.find_element(By.ID, 'password').send_keys("Newpassword1234!")
-        element = self.driver.find_element(By.ID, 'log')
-        self.driver.execute_script("arguments[0].click()", element)
+        self.driver.find_element(By.ID, 'log').click()
         # check url is dash
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/dash")
@@ -90,8 +88,7 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
         self.driver.find_element(By.ID, 'username').send_keys("gerald")
         self.driver.find_element(By.ID, 'password').send_keys("P@ssw01d")
-        element = self.driver.find_element(By.ID, 'log')
-        self.driver.execute_script("arguments[0].click()", element)
+        self.driver.find_element(By.ID, 'log').click()
 
         WebDriverWait(self.driver, timeout=10).until(
             EC.presence_of_element_located((By.ID, 'title_username'))
@@ -136,8 +133,7 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
         self.driver.find_element(By.ID, 'username').send_keys("gerald")
         self.driver.find_element(By.ID, 'password').send_keys("bar")
-        element = self.driver.find_element(By.ID, 'log')
-        self.driver.execute_script("arguments[0].click()", element)
+        self.driver.find_element(By.ID, 'log').click()
 
         WebDriverWait(self.driver, timeout=10).until(
             EC.presence_of_element_located((By.ID, 'login'))
@@ -148,8 +144,7 @@ class PublicSeleniumTests(BaseSeleniumTest):
 
         self.driver.find_element(By.ID, 'username').send_keys("fakeuser")
         self.driver.find_element(By.ID, 'password').send_keys("bar")
-        element = self.driver.find_element(By.ID, 'log')
-        self.driver.execute_script("arguments[0].click()", element)
+        self.driver.find_element(By.ID, 'log').click()
 
         WebDriverWait(self.driver, timeout=10).until(
             EC.presence_of_element_located((By.ID, 'login'))
