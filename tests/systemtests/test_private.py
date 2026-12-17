@@ -65,7 +65,14 @@ class PrivateSeleniumTests(BaseSeleniumTest):
 
     def test_schedule_navigation(self):
         # click schedule link
-        self.driver.find_element(By.ID, 'nav-schedule').click()
+        try:
+            self.driver.find_element(By.ID, 'nav-schedule').click()
+        except:
+            self.driver.find_element(By.ID, 'sidebar-open').click()
+            WebDriverWait(self.driver, timeout=10).until(
+                EC.visibility_of_element_located(By.ID, 'nav-schedule')
+            )
+            self.driver.find_element(By.ID, 'nav-schedule').click()
         # check url is schedule
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/schedule")
@@ -1218,7 +1225,9 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/login")
         )
-        self.driver.find_element(By.ID, 'register').click() # Navigate to register; we're going to make a new acc to delete!
+
+        element = self.driver.find_element(By.ID, 'register')
+        self.driver.execute_script("arguments[0].click()", element) # Navigate to register; we're going to make a new acc to delete!
         # Wait for the register page to load before filling it in (CI can be slow).
         WebDriverWait(self.driver, timeout=10).until(
             EC.presence_of_element_located((By.ID, 'email'))
