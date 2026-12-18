@@ -70,15 +70,15 @@
         </div>
       </div>
       <!-- Features -->
-      <div id="features-section" class="container-layout">
-        <div class="flex flex-col text-left ">
+      <div id="features-section" class="container-layout max-md:flex-col items-center">
+        <div class="flex flex-col text-left max-sm:text-center">
           <div class="flex flex-col gap-3 md:w-1/2">
             <h1 class="text-3xl font-bold mb-3 lg:whitespace-nowrap">
               Some of our cool features...
             </h1>
           
           </div>
-          <div class="flex flex-row max-sm:flex-col justify-center mt-8 lg:mt-0 ">
+          <div class="flex flex-row max-sm:flex-col justify-center mt-8 lg:mt-0 max-md:gap-3">
             <div class="max-w-sm rounded overflow-hidden shadow-lg">
               <img class="w-full" src="{{ url_for('static', filename='images/promo-images/friends-demo.png')}}" alt="Friends feature in CASync">
               <div class="px-6 py-4">
@@ -112,7 +112,7 @@
       <!-- Schedule page section-->
       <div class="bg-white w-full">
         <div class="container-layout">
-          <div class="container-spacing flex flex-col lg:flex-row lg:items-center gap-8">
+          <div class="container-spacing flex flex-col-reverse lg:flex-row lg:items-center gap-8">
             <!-- Text -->
             <div
               class="flex flex-col justify-center lg:justify-end mt-8 md:mt-0"
@@ -122,7 +122,7 @@
               <br>
               of Your Day.
               </h1>
-              <div class="flex flex-col my-2">
+              <div class="flex flex-col my-2 ">
                 <p class="font-bold">
                   Need an idea on what you've got next?
                 </p>
@@ -165,7 +165,7 @@
         </div>
       <div class="flex flex-col bg-white items-center gap-3 my-3 mb-24">
           <img class="w-2/3" src="{{url_for('static', filename='images/promo-images/open-source-promo.png')}}" alt="The public repository for CASync on GitHub">
-          <p class="text-gray-400">
+          <p class="text-gray-400 block mx-3 text-center">
             See how we make CASync tick or contribute to the project via. our GitHub respository.
           </p>
           <div class="">

@@ -103,6 +103,7 @@
             id="mobile-menu-button-open"
             type="button"
             class="hover:cursor-pointer"
+            popovertarget="mobile-menu"
             onclick="mobileMenu()"
           >
             <span class="text-primary text-2xl">
@@ -114,7 +115,7 @@
     </header>
     <dialog
       id="mobile-menu"
-      popover="auto"
+      popover="manual"
       class="hidden"
     >
       <div
@@ -138,6 +139,8 @@
             type="button"
             class=""
             onclick="closeMobileMenu()"
+            popovertarget="mobile-menu"
+            popovertargetaction="hide"
           >
             <span class="size-1">
               <i class="fas fa-xmark text-2xl" style="color: #4741f7"></i>
@@ -222,17 +225,19 @@
 
     <!-- Footer; To be used in all (logged-out) webpages -->
     {% block footer %}
-      <div id="foot" class=" justify-between flex flex-row gap-5">
-        <div class="flex flex-row py-24 ml-36 justify-center items-center text-left">
+      <footer id="foot" class="flex flex-col">
+        <div class="flex flex-row justify-between items-center w-full px-16 max-md:px-5 max-sm:auto">
+          <div class=" py-24 justify-center max-sm:hidden">
           <div class="flex lg:flex-1">
+            <a href="{{ url_for('loggedout.home') }}">
               <img
                 src="{{ url_for('static', filename='images/logo.png') }}"
-                class="h-10 md:h-12 w-auto"
+                class="h-10 md:h-12 max-md:h-0 max-md:hidden w-auto"
               />
+            </a>
           </div>
-
         </div>
-        <div class="flex flex-row py-24 mr-36 text-center gap-20">
+        <div class="flex flex-row py-24 text-center gap-20 max-md:mx-auto">
           <div class="flex flex-col gap-12">
             <h1 class="font-black">
               Links
@@ -281,7 +286,11 @@
             </a>
           </div>
         </div>
-      </div>
+        </div>
+        <div>
+        <span class="block text-sm text-gray-600 text-body text-center py-2">© 2026 <a href="https://github.com/CASync-dev" class="hover:underline">CASync.dev</a></span>
+        </div>
+      </footer>
     {% endblock %}
   </body>
 </html>
