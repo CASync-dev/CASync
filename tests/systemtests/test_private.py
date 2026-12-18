@@ -20,9 +20,14 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         super().setUp()
         # login as gerald to access authenticated pages for testing
         self.driver.get(localHost + "login")
+        WebDriverWait(self.driver, timeout=10).until(
+            EC.url_contains("/login")
+        )
         self.driver.find_element(By.ID, 'username').send_keys('gerald')
         self.driver.find_element(By.ID, 'password').send_keys('P@ssw01d')
-        self.driver.find_element(By.ID, 'log').click()
+        element = self.driver.find_element(By.ID, 'log')
+        self.driver.execute_script("arguments[0].click()", element)
+        
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/dash")
         )
@@ -60,7 +65,14 @@ class PrivateSeleniumTests(BaseSeleniumTest):
 
     def test_schedule_navigation(self):
         # click schedule link
-        self.driver.find_element(By.ID, 'nav-schedule').click()
+        try:
+            self.driver.find_element(By.ID, 'nav-schedule').click()
+        except:
+            self.driver.find_element(By.ID, 'sidebar-open').click()
+            WebDriverWait(self.driver, timeout=10).until(
+                EC.visibility_of_element_located(By.ID, 'nav-schedule')
+            )
+            self.driver.find_element(By.ID, 'nav-schedule').click()
         # check url is schedule
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/schedule")
@@ -965,7 +977,9 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.assertEqual(msg.text, 'New Username field is required.')
 
         # Actual changing of username:
-        self.driver.find_element(By.ID, 'newuser').send_keys('gareld')
+        element = self.driver.find_element(By.ID, 'newuser')
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.send_keys('gareld')
         self.driver.find_element(By.ID, 'newusersubmitbutton').click()
 
         msg = self.driver.find_element(By.ID, 'usererror')
@@ -1211,7 +1225,9 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         WebDriverWait(self.driver, timeout=10).until(
             EC.url_contains("/login")
         )
-        self.driver.find_element(By.ID, 'register').click() # Navigate to register; we're going to make a new acc to delete!
+
+        element = self.driver.find_element(By.ID, 'register')
+        self.driver.execute_script("arguments[0].click()", element) # Navigate to register; we're going to make a new acc to delete!
         # Wait for the register page to load before filling it in (CI can be slow).
         WebDriverWait(self.driver, timeout=10).until(
             EC.presence_of_element_located((By.ID, 'email'))
@@ -1257,7 +1273,9 @@ class PrivateSeleniumTests(BaseSeleniumTest):
         self.driver.execute_async_script(
             "const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));"
         )
-        self.driver.find_element(By.ID, 'delaccbutton').click()
+        element = self.driver.find_element(By.ID, 'delaccbutton')  # Clicks Contact Us link
+        self.driver.execute_script("arguments[0].scrollIntoView()", element)
+        element.click()
         WebDriverWait(self.driver, timeout=10).until(
             EC.visibility_of_element_located((By.ID, 'deleteacc-modal'))
         )
