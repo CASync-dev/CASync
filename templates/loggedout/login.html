@@ -16,7 +16,7 @@
         </legend>
         <br />
         <div>
-          <label for="username" class="text-left text-primary-dark font-medium"
+          <label for="username" class="text-left text-primary-dark font-medium max-sm:ml-2"
             >Username:</label
           >
           <br />
@@ -35,7 +35,7 @@
           </div>
           <br />
           <br />
-          <label for="password" class="text-left text-primary-dark font-medium"
+          <label for="password" class="text-left text-primary-dark font-medium max-sm:ml-2"
             >Password:</label
           >
           <br />
@@ -51,7 +51,7 @@
           />
           <br />
           <br />
-          <input type="checkbox" id="rme" name="rme" />
+          <input type="checkbox" id="rme" name="rme" class="max-sm:ml-2"/>
           <label for="rme" class="text-primary-dark"> Remember me </label>
           <br />
           {% with messages = get_flashed_messages(with_categories=true) %}{%
