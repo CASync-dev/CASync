@@ -3,6 +3,8 @@ import os
 
 load_dotenv()
 
+ENCRYPTION_KEY = os.getenv('ENCRYPTION_KEY')
+
 class Config:
     # Secret key for session logic
     SECRET_KEY = os.getenv('SECRET_KEY')
@@ -34,6 +36,8 @@ class Config:
     # set RATELIMIT_STORAGE_URI to e.g. redis://... to share them across workers.
     RATELIMIT_STORAGE_URI = os.getenv('RATELIMIT_STORAGE_URI', 'memory://')
     RATELIMIT_HEADERS_ENABLED = True  # Send X-RateLimit-* so clients can see the budget.
+    
+    # Field Encryption key
 
 class DeploymentConfig(Config):
     SQLALCHEMY_DATABASE_URI = 'sqlite:///app.db'
@@ -53,6 +57,7 @@ class TestConfig(Config):
     # Off by default so tests can hammer the auth routes. The limiter's own tests
     # flip this back on with RateLimitedTestConfig below.
     RATELIMIT_ENABLED = False
+
 
 
 class RateLimitedTestConfig(TestConfig):
