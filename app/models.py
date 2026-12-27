@@ -20,12 +20,12 @@ class Encrypted(TypeDecorator):
 
     def process_bind_param(self, value, dialect):
         if value is not None:
-            value = self.fernet.encrypt(value).decode()
+            value = self.fernet.encrypt(pickle.dumps(value)).decode()
         return value
 
     def process_result_value(self, value, dialect):
         if value is not None:
-            value = self.fernet.decrypt(value.encode())
+            value = pickle.loads(self.fernet.decrypt(value.encode()))
         return value
 # Custom column type that re-attaches UTC on read.
 # SQLite has no native timezone storage, so DateTime(timezone=True) values come
@@ -192,7 +192,7 @@ class Calendar(db.Model):
     user_id = db.Column(
         db.Integer, db.ForeignKey("users.id"), nullable=False
     )  # links this calendar to its owner
-    ical_url = db.Column(db.String(500), nullable=False)  # URL of the iCal feed
+    ical_url = db.Column(Encrypted(ENCRYPTION_KEY), nullable=False)  # URL of the iCal feed
     synced_at = db.Column(
         db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )  # when this calendar was last synced
@@ -264,13 +264,13 @@ class GroupEvent(db.Model):
         db.Integer, db.ForeignKey("groups.id"), nullable=False
     ) # Links group event to the group
     # So when a group event is made, only need the group id.
-    title = db.Column(db.String(200), nullable=False)
-    description = db.Column(db.Text)
+    title = db.Column(Encrypted(ENCRYPTION_KEY), nullable=False)
+    description = db.Column(Encrypted(ENCRYPTION_KEY))
     # Full ISO datetimes (UTC) so events can span multiple days.
     # UTCDateTime re-tags values as UTC on read since SQLite strips the tz offset.
     start_time = db.Column(UTCDateTime, nullable=False)
     end_time = db.Column(UTCDateTime, nullable=False)
-    location = db.Column(db.String(200))  # optional
+    location = db.Column(Encrypted(ENCRYPTION_KEY))  # optional
     color = db.Column(
         db.String(20)
     )  # optional, used for calendar display (e.g. "indigo", "red", etc.)
