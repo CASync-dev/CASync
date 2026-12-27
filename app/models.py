@@ -20,12 +20,12 @@ class Encrypted(TypeDecorator):
 
     def process_bind_param(self, value, dialect):
         if value is not None:
-            value = self.fernet.encrypt(pickle.dumps(value)).decode()
+            value = self.fernet.encrypt(pickle.dumps(value)).decode("utf-8")
         return value
 
     def process_result_value(self, value, dialect):
         if value is not None:
-            value = pickle.loads(self.fernet.decrypt(value.encode()))
+            value = pickle.loads(self.fernet.decrypt(value.encode("utf-8")))
         return value
 # Custom column type that re-attaches UTC on read.
 # SQLite has no native timezone storage, so DateTime(timezone=True) values come

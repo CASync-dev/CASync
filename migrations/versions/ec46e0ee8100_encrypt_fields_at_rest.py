@@ -8,9 +8,13 @@ Create Date: 2026-12-27 11:52:42.549981
 from alembic import op
 import sqlalchemy as sa
 import app
-from app.config import ENCRYPTION_KEY
+from dotenv import load_dotenv
+from pathlib import Path
+import os
 
-
+envpath = Path(__file__).resolve().parent / 'app' / '.env'
+load_dotenv(dotenv_path=envpath)
+ENCRYPTION_KEY = os.getenv('ENCRYPTION_KEY')
 
 # revision identifiers, used by Alembic.
 revision = 'ec46e0ee8100'
