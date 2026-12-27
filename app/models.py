@@ -192,7 +192,7 @@ class Calendar(db.Model):
     user_id = db.Column(
         db.Integer, db.ForeignKey("users.id"), nullable=False
     )  # links this calendar to its owner
-    ical_url = db.Column(Encrypted(ENCRYPTION_KEY), nullable=False)  # URL of the iCal feed
+    ical_url = db.Column(db.String(500), nullable=False)   # URL of the iCal feed
     synced_at = db.Column(
         db.DateTime(timezone=True), default=lambda: datetime.now(timezone.utc)
     )  # when this calendar was last synced
