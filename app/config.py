@@ -3,8 +3,6 @@ import os
 
 load_dotenv()
 
-ENCRYPTION_KEY = os.getenv('ENCRYPTION_KEY')
-
 class Config:
     # Secret key for session logic
     SECRET_KEY = os.getenv('SECRET_KEY')
@@ -38,6 +36,7 @@ class Config:
     RATELIMIT_HEADERS_ENABLED = True  # Send X-RateLimit-* so clients can see the budget.
     
     # Field Encryption key
+    ENCRYPTION_KEY = os.getenv('ENCRYPTION_KEY')
 
 class DeploymentConfig(Config):
     SQLALCHEMY_DATABASE_URI = 'sqlite:///app.db'
@@ -57,6 +56,8 @@ class TestConfig(Config):
     # Off by default so tests can hammer the auth routes. The limiter's own tests
     # flip this back on with RateLimitedTestConfig below.
     RATELIMIT_ENABLED = False
+
+    ENCRYPTION_KEY = '-lXLcT4yQHMrITGSDUBBgHWJ2AE1ij1VSU9wh1dZlNc=' #FOR TESTING ONLY. It kept yelling at me for using a boring key :(
 
 
 

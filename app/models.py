@@ -7,25 +7,24 @@ from sqlalchemy import Column, Table, ForeignKey, DateTime, Text, TypeDecorator
 from sqlalchemy.orm import DeclarativeBase, relationship
 from cryptography.fernet import Fernet
 import pickle
-from app.config import ENCRYPTION_KEY
+from flask import current_app
 
 class Encrypted(TypeDecorator):
     impl = Text
     cache_ok = True
 
-    def __init__(self, encryption_key: str, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        self.encryption_key = encryption_key
-        self.fernet = Fernet(encryption_key.encode())
+    def _get_cipher(self):
+        encryption_key = current_app.config['ENCRYPTION_KEY']
+        return Fernet(encryption_key.encode())
 
     def process_bind_param(self, value, dialect):
         if value is not None:
-            value = self.fernet.encrypt(pickle.dumps(value)).decode("utf-8")
+            value = self._get_cipher().encrypt(pickle.dumps(value)).decode("utf-8")
         return value
 
     def process_result_value(self, value, dialect):
         if value is not None:
-            value = pickle.loads(self.fernet.decrypt(value.encode("utf-8")))
+            value = pickle.loads(self._get_cipher().decrypt(value.encode("utf-8")))
         return value
 # Custom column type that re-attaches UTC on read.
 # SQLite has no native timezone storage, so DateTime(timezone=True) values come
@@ -135,13 +134,13 @@ class Event(db.Model):
     __tablename__ = "events"
 
     id = db.Column(db.Integer, primary_key=True)
-    title = db.Column(Encrypted(ENCRYPTION_KEY), nullable=False)
-    description = db.Column(Encrypted(ENCRYPTION_KEY))
+    title = db.Column(Encrypted(), nullable=False)
+    description = db.Column(Encrypted())
     # Full ISO datetimes (UTC) so events can span multiple days.
     # UTCDateTime re-tags values as UTC on read since SQLite strips the tz offset.
     start_time = db.Column(UTCDateTime, nullable=False)
     end_time = db.Column(UTCDateTime, nullable=False)
-    location = db.Column(Encrypted(ENCRYPTION_KEY))  # optional
+    location = db.Column(Encrypted())  # optional
     color = db.Column(
         db.String(20)
     )  # optional, used for calendar display (e.g. "indigo", "red", etc.)
@@ -264,13 +263,13 @@ class GroupEvent(db.Model):
         db.Integer, db.ForeignKey("groups.id"), nullable=False
     ) # Links group event to the group
     # So when a group event is made, only need the group id.
-    title = db.Column(Encrypted(ENCRYPTION_KEY), nullable=False)
-    description = db.Column(Encrypted(ENCRYPTION_KEY))
+    title = db.Column(Encrypted(), nullable=False)
+    description = db.Column(Encrypted())
     # Full ISO datetimes (UTC) so events can span multiple days.
     # UTCDateTime re-tags values as UTC on read since SQLite strips the tz offset.
     start_time = db.Column(UTCDateTime, nullable=False)
     end_time = db.Column(UTCDateTime, nullable=False)
-    location = db.Column(Encrypted(ENCRYPTION_KEY))  # optional
+    location = db.Column(Encrypted())  # optional
     color = db.Column(
         db.String(20)
     )  # optional, used for calendar display (e.g. "indigo", "red", etc.)
