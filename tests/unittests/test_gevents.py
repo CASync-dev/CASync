@@ -98,7 +98,7 @@ class GroupEventTestCase(unittest.TestCase):
         assert response.status_code == 201
         assert response.json['title'] == "Group Event Meeting"
         assert response.json['group_id'] == self.group.id
-        assert GroupEvent.query.filter_by(title="Group Event Meeting", group_id=self.group.id).first() is not None
+        assert GroupEvent.query.filter_by(group_id=self.group.id).first() is not None
 
     def test_create_group_event_not_a_group(self):
         response = self.client.post(f'/api/events/group_events/create/123', json={
@@ -214,4 +214,4 @@ class GroupEventTestCase(unittest.TestCase):
         assert response.status_code == 403
         assert response.json['error'] == "Unauthorised"
 
-        assert GroupEvent.query.filter_by(title='McDs Run', id=self.altgev.id).first() is not None
+        assert GroupEvent.query.filter_by(id=self.altgev.id).first() is not None

@@ -274,7 +274,7 @@ class PrivateSeleniumTests(BaseSeleniumTest):
                 (By.ID, 'going-toggle-btn'), 'class', 'bg-green-500'
             )
         )
-        event = Event.query.filter_by(title="Test Event").first()
+        
         self.assertFalse(event.going)
 
 

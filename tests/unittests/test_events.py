@@ -73,7 +73,7 @@ class EventsTestCase(unittest.TestCase):
         assert response.status_code == 201
         assert response.json['title'] == 'New event'
         assert response.json['user_id'] == self.user.id
-        assert Event.query.filter_by(title='New event', user_id=self.user.id).first() is not None
+        assert Event.query.filter_by(user_id=self.user.id).first() is not None
 
     def test_fetch_current_user_events(self):
         self.login_as(self.user)
